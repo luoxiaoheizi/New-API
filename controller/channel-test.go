@@ -846,7 +846,11 @@ func TestChannel(c *gin.Context) {
 	//}()
 	testModel := c.Query("model")
 	endpointType := c.Query("endpoint_type")
-	isStream, _ := strconv.ParseBool(c.Query("stream"))
+	streamParam := c.Query("stream")
+	isStream, _ := strconv.ParseBool(streamParam)
+	if streamParam == "" {
+		isStream = shouldUseStreamForAutomaticChannelTest(channel)
+	}
 	testUserID, err := resolveChannelTestUserID(c)
 	if err != nil {
 		common.ApiError(c, err)

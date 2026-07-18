@@ -16,12 +16,18 @@ version: '3.4' # For compatibility with older Docker versions
 
 services:
   new-api:
-    image: calciumion/new-api:latest
+    image: new-api-local:codex-stream-test
+    build:
+      context: .
+      dockerfile: Dockerfile
     container_name: new-api
     restart: always
     command: --log-dir /app/logs
     ports:
       - "3000:3000"
+    dns:
+      - 223.5.5.5
+      - 114.114.114.114
     volumes:
       - ./data:/data
       - ./logs:/app/logs
